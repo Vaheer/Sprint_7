@@ -15,8 +15,6 @@ class TestCreateOrder:
         payload["color"] = color
 
         response = requests.post(ORDERS_URL, json=payload)
-        track = response.json().get("track")
-        if track:
-            order_cleanup.append(track)
+        order_cleanup.append(response.json().get("track"))
 
         assert response.status_code == 201 and "track" in response.json()
